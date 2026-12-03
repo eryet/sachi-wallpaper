@@ -1,5 +1,10 @@
 # Sachi layer rig
 
+> **Earlier tool.** The wallpaper and `animation-preview.html` now play the
+> painted depth layers described in [ANIMATION.md](ANIMATION.md). The rig
+> editor below still works on its own page, but rigs saved from it no longer
+> change the wallpaper.
+
 Open **[rig-editor.html](rig-editor.html)** to work on individual parts and compose
 the wallpaper loop. This is a custom browser rig with Live2D-style layer controls,
 mesh deformation, and parameter tracks. It is not a native Cubism project.

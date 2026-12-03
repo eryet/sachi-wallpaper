@@ -17,7 +17,7 @@
             <div id="character-placement">
                 <div id="sachi" class="sachi">
                     <img id="sachi-static" src="images/sachi_ai_scale.png" alt="Sachi" />
-                    <canvas id="sachi-motion" width="1920" height="1080" aria-label="Sachi with windblown hair, blinking eyes, and flowing clothing" hidden></canvas>
+                    <canvas id="sachi-motion" width="1920" height="1080" aria-label="Sachi, breathing and blinking, her hair moving in the wind" hidden></canvas>
                 </div>
             </div>
         </div>
@@ -31,13 +31,10 @@
             <canvas id="particleCanvas"></canvas>
         </div>
     </main>
-<script src="images/sachi-animation/atlas.js"></script>
+<script src="images/sachi-live/atlas.js"></script>
 <script src="javascript/sachi-layout.js"></script>
 <script>window.sachiLayout = SachiLayout.mount(document.getElementById('wallpaper'));</script>
-<script src="javascript/sachi-rig.js"></script>
-<script src="images/sachi-rig/project.js"></script>
-<script src="javascript/sachi-wind.js"></script>
-<script src="javascript/sachi-animation.js"></script>
+<script src="javascript/sachi-live.js"></script>
 <script src="javascript/sachi-wallpaper.js"></script>
 <script src="javascript/wallpaperengine.js"></script>
 <script src="javascript/clock.js"></script>

@@ -61,8 +61,19 @@
       onProgress({phase:'Preparing colors',done:0,total:10,progress:0});
       holder=document.createElement('div');holder.setAttribute('aria-hidden','true');holder.style.cssText='position:fixed;left:-10000px;top:0;width:1px;height:1px;overflow:hidden;pointer-events:none';
       const canvas=document.createElement('canvas');holder.append(canvas);document.body.append(holder);
-      clone=new SachiAnimation.Player(canvas,player.atlas,{...settings,framing:player.framing,padding:player.padding,imageUrl:player.image.src});
-      await abortable(clone.loaded,signal);check(signal);clone.setRig(rig);
+      // A second player of the same kind, so the preview keeps playing.
+      clone=new player.constructor(canvas,player.atlas,{...settings,framing:player.framing,padding:player.padding,imageUrl:player.image.src});
+      await abortable(clone.loaded,signal);check(signal);if(rig&&clone.setRig)clone.setRig(rig);
+      // The figure is cut off along the lower edge of the artwork, so that edge
+      // sits on the bottom of the frame: the player's lower margin is left out.
+      const margin=clone.view?clone.padding/clone.view[1]:0;
+      const place=(width,height)=>{
+        const scale=Math.min(width/clone.canvas.width,height/(clone.canvas.height*(1-margin))),w=clone.canvas.width*scale,h=clone.canvas.height*scale;
+        return [(width-w)/2,margin?height-h*(1-margin):(height-h)/2,w,h];
+      };
+      // Draw the character at the size it is exported (never smaller than the
+      // artwork: scaling down is left to the frame canvas, which filters better).
+      if(clone.setResolution)clone.setResolution(Math.max(1,place(info.width,info.height)[2]/clone.canvas.width));
       const frame=document.createElement('canvas');frame.width=info.width;frame.height=info.height;
       const ctx=frame.getContext('2d',{willReadFrequently:true});ctx.imageSmoothingQuality='high';
       const backdrop=document.createElement('canvas');backdrop.width=info.width;backdrop.height=info.height;
@@ -77,12 +88,11 @@
       }
       const compose=time=>{
         clone.seek(time);ctx.clearRect(0,0,info.width,info.height);ctx.drawImage(backdrop,0,0);
-        const scale=Math.min(info.width/clone.canvas.width,info.height/clone.canvas.height),w=clone.canvas.width*scale,h=clone.canvas.height*scale;
-        ctx.drawImage(clone.canvas,(info.width-w)/2,(info.height-h)/2,w,h);
+        ctx.drawImage(clone.canvas,...place(info.width,info.height));
       };
       const thumbnail=document.createElement('canvas'),sampleEdge=PRESETS[preset].edge>=1280?384:240,ratio=Math.min(1,sampleEdge/Math.max(info.width,info.height));
       thumbnail.width=Math.max(1,Math.round(info.width*ratio));thumbnail.height=Math.max(1,Math.round(info.height*ratio));
-      const thumb=thumbnail.getContext('2d',{willReadFrequently:true}),sampleTimes=[0,2,3.92,5,7.8,10,12.5,14.11,16.5,19];
+      const thumb=thumbnail.getContext('2d',{willReadFrequently:true}),sampleTimes=player.constructor.KEY_TIMES||[0,2,3.92,5,7.8,10,12.5,14.11,16.5,19];
       const stride=thumbnail.width*thumbnail.height*4,copies=transparent?1:3,samples=new Uint8Array(stride*sampleTimes.length*copies);
       for(const [i,time] of sampleTimes.entries()){
         check(signal);compose(time);thumb.clearRect(0,0,thumbnail.width,thumbnail.height);thumb.drawImage(frame,0,0,thumbnail.width,thumbnail.height);
@@ -90,8 +100,8 @@
         if(!transparent){
           // Give face and clothing gradients more palette weight than the
           // photographic backdrop. Transparent samples are ignored by the codec.
-          thumb.clearRect(0,0,thumbnail.width,thumbnail.height);const s=Math.min(thumbnail.width/clone.canvas.width,thumbnail.height/clone.canvas.height),w=clone.canvas.width*s,h=clone.canvas.height*s;
-          thumb.drawImage(clone.canvas,(thumbnail.width-w)/2,(thumbnail.height-h)/2,w,h);
+          thumb.clearRect(0,0,thumbnail.width,thumbnail.height);
+          thumb.drawImage(clone.canvas,...place(thumbnail.width,thumbnail.height));
           const character=thumb.getImageData(0,0,thumbnail.width,thumbnail.height).data;
           for(let copy=1;copy<copies;copy++)samples.set(character,(i*copies+copy)*stride);
         }

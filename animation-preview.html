@@ -19,9 +19,9 @@
     .speed-control {display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:13px 16px;margin-bottom:16px;border:1px solid #35475e;border-radius:9px;background:#111d2b;}
     .speed-control label {min-width:155px;}.speed-control input {flex:1;min-width:120px;}
     .speed-presets {display:flex;gap:5px;flex-wrap:wrap;}.speed-presets button {padding:6px 10px;font-size:12px;}
-    .scene {position:relative;overflow:hidden;height:calc(100vh - 345px);min-height:460px;max-height:970px;border:1px solid #324357;border-radius:14px;background:#162137;display:flex;align-items:center;justify-content:center;}
+    .scene {position:relative;overflow:hidden;height:calc(100vh - 345px);min-height:460px;max-height:970px;border:1px solid #324357;border-radius:14px;background:#162137;display:flex;align-items:flex-end;justify-content:center;}
     .scene.with-background {background:linear-gradient(#12203888,#12203888),url('images/background.jpg') center/cover;}
-    .scene canvas {height:100%;width:auto;max-width:100%;object-fit:contain;position:relative;}
+    .scene canvas {height:100%;width:auto;flex:none;position:relative;}
     .scene .label {position:absolute;top:16px;left:17px;z-index:1;color:#c8e9f0;background:#0d1b2abf;border:1px solid #52717e55;padding:6px 12px;border-radius:20px;font-size:11px;text-transform:uppercase;letter-spacing:1px;}
     .transport {display:flex;gap:12px;align-items:center;margin-top:17px;}
     .transport button {min-width:88px;}input[type=range] {accent-color:#9ae3ee;cursor:pointer;}
@@ -42,13 +42,13 @@
   </style>
 </head>
 <body>
-  <header><div><h1>Sachi / whole animation</h1><p>Gusts sweep through the hair and fabric, then settle.</p></div><a href="index.html" target="_blank" rel="noopener">Open wallpaper ↗</a></header>
+  <header><div><h1>Sachi / whole animation</h1><p>A strong gust sweeps through: her hair streams and whips, she narrows her eyes and leans with it. Between gusts a breeze keeps everything gently moving.</p></div><a href="index.html" target="_blank" rel="noopener">Open wallpaper ↗</a></header>
   <main>
     <section class="workspace">
       <nav aria-label="Review a motion group">
         <button data-stage="hair" aria-pressed="false" disabled>01 Hair</button>
         <button data-stage="face" aria-pressed="false" disabled>02 Face</button>
-        <button data-stage="shirt" aria-pressed="false" disabled>03 Shirt</button>
+        <button data-stage="shirt" aria-pressed="false" disabled>03 Body and coat</button>
         <button data-stage="all" aria-pressed="true" disabled>Whole animation</button>
       </nav>
       <div class="speed-control" role="group" aria-label="Playback speed controls">
@@ -67,10 +67,10 @@
     </section>
     <aside>
       <p class="eyebrow">Wind through the scene</p>
-      <fieldset><legend>Wind</legend><p>A strong sweep toward the left, with delayed flutter and a soft rebound.</p><label for="wind">Gust strength <output id="wind-value">100%</output></label><input id="wind" type="range" min="0" max="150" step="5" value="100" disabled><button id="review-gust" class="full" disabled>Replay strong gust</button></fieldset>
-      <fieldset><legend><span>01</span>Hair</legend><p>The fringe responds first; long locks bend and flutter behind it.</p><label for="hair">Movement <output id="hair-value">100%</output></label><input id="hair" type="range" min="0" max="150" step="5" value="100" disabled></fieldset>
-      <fieldset><legend><span>02</span>Facial features</legend><p>A curious head tilt, lifted brows, and a small nod with a blink before she settles.</p><label for="face">Movement <output id="face-value">100%</output></label><input id="face" type="range" min="0" max="150" step="5" value="100" disabled><button id="review-reaction" class="full" disabled>Review reaction at 0.5×</button><button id="review-blink" class="full" disabled>Review blink at 0.1×</button></fieldset>
-      <fieldset><legend><span>03</span>Shirt</legend><p>The wind lifts the collar and sends ripples through the sleeve and hem.</p><label for="shirt">Movement <output id="shirt-value">100%</output></label><input id="shirt" type="range" min="0" max="150" step="5" value="100" disabled></fieldset>
+      <fieldset><legend>Wind</legend><p>Three gusts toward the left in every loop: a long strong one and two shorter, each surging while it blows. Hair, head, shoulders and coat all answer. The breeze and light puffs between gusts stay at 0%.</p><label for="wind">Gust strength <output id="wind-value">100%</output></label><input id="wind" type="range" min="0" max="150" step="5" value="100" disabled><button id="review-gust" class="full" disabled>Replay strong gust</button></fieldset>
+      <fieldset><legend><span>01</span>Hair</legend><p>The fringe is swept aside first; the long locks swing wide, the far one a beat behind the near one, with waves running down to their ends. Between gusts the hair sways in the breeze and lifts in a light puff.</p><label for="hair">Movement <output id="hair-value">100%</output></label><input id="hair" type="range" min="0" max="150" step="5" value="100" disabled></fieldset>
+      <fieldset><legend><span>02</span>Facial features</legend><p>Small movements of the head on top of a slow sway, giving way to each gust; eyes narrowed against the wind, and eight blinks: one of them double.</p><label for="face">Movement <output id="face-value">100%</output></label><input id="face" type="range" min="0" max="150" step="5" value="100" disabled><button id="review-reaction" class="full" disabled>Review double blink at 0.25×</button><button id="review-blink" class="full" disabled>Review blink at 0.1×</button></fieldset>
+      <fieldset><legend><span>03</span>Body and coat</legend><p>Five breaths per loop lift the shoulders and she shifts her weight a little; in a gust she leans with it and the coat ripples. (“Clothing movement” in Wallpaper Engine.)</p><label for="shirt">Movement <output id="shirt-value">100%</output></label><input id="shirt" type="range" min="0" max="150" step="5" value="100" disabled></fieldset>
       <label class="check"><input id="background" type="checkbox" checked> Show wallpaper background</label>
       <button id="rest" class="full" disabled>Original rest pose</button>
       <button id="export" class="full" disabled>Save motion settings</button>
@@ -88,28 +88,42 @@
         <a id="gif-download" hidden>Download GIF</a>
       </fieldset>
       <p class="note">Review the groups in order, then switch to the whole animation. Changes here affect this preview. The wallpaper has matching controls.</p>
-      <p class="note">The SVG stays editable. Playback uses cached layers for smooth movement; concealed areas are approximate.</p>
-      <p><a href="rig-editor.html">Open layer rig & loop editor ↗</a></p><p><a href="svg-preview.html">Edit individual SVG parts ↗</a></p><p id="status" role="status">Preparing animation…</p>
+      <p class="note">Eight depth layers are painted from the illustration, including the parts hidden behind hair and clothing. With every movement at 0% the picture is the original artwork.</p>
+      <p id="status" role="status">Preparing animation…</p>
+      <p class="note">Earlier tools, not used by the wallpaper: <a href="rig-editor.html">layer rig editor</a> · <a href="svg-preview.html">SVG parts</a></p>
     </aside>
   </main>
-  <script src="images/sachi-animation/atlas.js"></script>
-  <script src="javascript/sachi-rig.js"></script>
-  <script src="javascript/sachi-wind.js"></script>
-  <script src="javascript/sachi-animation.js"></script>
+  <script src="images/sachi-live/atlas.js"></script>
+  <script src="javascript/sachi-live.js"></script>
   <script src="javascript/vendor/gifenc.js"></script>
   <script src="javascript/sachi-gif-codec.js"></script>
   <script src="javascript/sachi-gif-export.js"></script>
   <script>
     const $=id=>document.getElementById(id);
     let stage='all';const values={hair:1,face:1,shirt:1,wind:1,speed:1};
-    const player=new SachiAnimation.Player($('animation'),SachiAtlas);
+    // Draw at the size shown, so the line art stays crisp in a tall window or on a dense screen.
+    const sharpness=()=>{
+      const shown=$('animation').getBoundingClientRect().height*(window.devicePixelRatio||1)/(SachiLiveAtlas.artBounds[3]+2*SachiLive.PADDING);
+      return Math.min(2,Math.max(1,Math.ceil(shown*4-.01)/4));
+    };
+    const player=new SachiLive.Player($('animation'),SachiLiveAtlas,{resolution:sharpness()});
+    // The figure is cut off along the lower edge of the artwork: rest that edge
+    // on the bottom of the scene by pushing the canvas' own margin below it.
+    {
+      const lower=player.padding/player.view[1],fit=()=>{
+        const scene=$('scene'),height=Math.min(scene.clientHeight/(1-lower),scene.clientWidth*player.view[1]/player.view[0]);
+        $('animation').style.height=height+'px';$('animation').style.marginBottom=-height*lower+'px';
+      };
+      new ResizeObserver(fit).observe($('scene'));fit();
+    }
+    new ResizeObserver(()=>player.setResolution(sharpness())).observe($('scene'));
     window.sachiPreview=player;
     function apply() {player.setOptions({...values,...Object.fromEntries(['hair','face','shirt'].map(key=>[key,stage==='all'||stage===key?values[key]:0]))});}
     function transport() {$('play').textContent=player.playing?'Pause':'Play';}
     let lastLabel=-1;
     player.onframe=state=>{const stamp=Math.floor(state.time*10);if(stamp===lastLabel)return;lastLabel=stamp;$('timeline').value=state.time;$('time').textContent=state.time.toFixed(1)+' / 20.0 s';};
     player.loaded.then(()=>{
-      player.setRig(SachiRig.preset(SachiAtlas));apply();
+      apply();
       document.querySelectorAll('[disabled]').forEach(el=>el.disabled=false);
       const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       if(!reduced)player.play();transport();
@@ -132,21 +146,21 @@
       document.querySelector('[data-stage="face"]').click();
       if(values.face===0){$('face').value=100;$('face').dispatchEvent(new Event('input'));}
       document.querySelector('[data-speed="10"]').click();
-      player.seek(3.7);player.play();transport();
-      $('status').textContent='Reviewing the next blink at 0.1×. Click again to replay it.';
+      player.seek(SachiLive.BLINKS[SachiLive.BLINKS.length-1][0]-.08);player.play();transport();   // a blink in still air
+      $('status').textContent='Reviewing a blink at 0.1×. Click again to replay it.';
     });
     $('review-reaction').addEventListener('click',()=>{
       document.querySelector('[data-stage="all"]').click();
       if(values.face===0){$('face').value=100;$('face').dispatchEvent(new Event('input'));}
-      document.querySelector('[data-speed="50"]').click();
-      player.seek(.8);player.play();transport();
-      $('status').textContent='Reviewing her tilt, blink, and nod at 0.5×.';
+      document.querySelector('[data-speed="25"]').click();
+      player.seek(SachiLive.BLINKS[2][0]-.15);player.play();transport();
+      $('status').textContent='Reviewing the double blink at 0.25×. Click again to replay it.';
     });
     $('review-gust').addEventListener('click',()=>{
       document.querySelector('[data-stage="all"]').click();
       for(const key of ['hair','shirt','wind']){$(key).value=100;$(key).dispatchEvent(new Event('input'));}
       document.querySelector('[data-speed="100"]').click();
-      player.seek(.4);player.play();transport();
+      player.seek(SachiLive.GUSTS[0][0]-.4);player.play();transport();
       $('status').textContent='Replaying a strong gust at 1×. Use the speed controls to inspect it slowly.';
     });
     $('play').addEventListener('click',()=>{if(player.playing)player.pause();else player.play();transport();});
@@ -154,7 +168,7 @@
     $('timeline').addEventListener('input',()=>{player.pause();player.seek(Number($('timeline').value));transport();});
     $('background').addEventListener('change',()=>$('scene').classList.toggle('with-background',$('background').checked));
     $('export').addEventListener('click',()=>{
-      const url=URL.createObjectURL(new Blob([JSON.stringify({duration:SachiAnimation.DURATION,...values},null,2)],{type:'application/json'}));
+      const url=URL.createObjectURL(new Blob([JSON.stringify({duration:SachiLive.DURATION,...values},null,2)],{type:'application/json'}));
       const a=document.createElement('a');a.href=url;a.download='sachi-motion-settings.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
     });
     SachiGifExport.bindPreview(player,$('scene'));
